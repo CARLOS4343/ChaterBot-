@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Submarino | AtendimentoBot</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 420px;
+      height: 600px;
+      background: #fff;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .chat-header {
+      background: #0071ce;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      font-size: 14px;
+    }
+
+    .user {
+      background: #0071ce;
+      color: #fff;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bot {
+      background: #e4e6eb;
+      color: #000;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: #0071ce;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      margin-left: 8px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      background: #005bb5;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    AtendenteBot
+  </div>
+
+  <div class="chat-messages" id="messages"></div>
+
+  <form class="chat-input" id="form">
+    <input id="m" autocomplete="off" placeholder="Digite sua mensagem..." />
+    <button>Enviar</button>
+  </form>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+  <script>
+  $(function () {
+    var socket = io();
+
+    function addMessage(text, type) {
+      $('#messages').append(
+        $('<div>').addClass('message ' + type).text(text)
+      );
+      $('#messages').scrollTop($('#messages')[0].scrollHeight);
+    }
+
+    // 🔹 Enviar mensagem
+    $('#form').submit(function (e) {
+      e.preventDefault();
+
+      const msg = $('#m').val().trim();
+      if (!msg) return;
+
+      addMessage(msg, 'user');
+      socket.emit('chat message', msg);
+      $('#m').val('');
+    });
+
+    // 🔹 Receber mensagem do backend (bot ou eco)
+    socket.on('chat message', function (msg) {
+      // Se vier como objeto, pega o texto
+      if (typeof msg === "object" && msg.text) {
+        addMessage(msg.text, 'bot');
+      } else {
+        addMessage(msg, 'bot');
+      }
+    });
+  });
+</script>

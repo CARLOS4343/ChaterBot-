@@ -1,0 +1,53 @@
+{
+    "conversas": [
+        {
+            "mensagens": [
+                "O que voces vendem?",
+                "O que a empresa comercializa?",
+                "quais são os seus produtos?"
+                
+            ],
+            "resposta": "Nós temos Moveis, Eletrodomésticos, Eletrônicos, Informática e muito mais."
+        },
+        {
+            "mensagens": [
+                "Como funciona a entrega?",
+                "Vocês entregam?",
+                "Qual é o prazo de entrega?"
+                
+            ],
+            "resposta": "A entrega é feita em todo o território nacional, com prazos que variam conforme a região e o produto adquirido."
+        },
+        {
+            "mensagens": [
+                "Como é a política de devolução?",
+                "Posso devolver um produto?",
+                "Qual é o processo de devolução?"
+            ],
+            "resposta": "Nossa política de devolução permite que você devolva produtos em até 30 dias após o recebimento, desde que estejam em condições originais."
+        }, {
+            "mensagens": [
+               "tem garantia nos produtos?",
+                "Esses produtos têm garantia?",
+                "tem garantia?"
+            ],
+            "resposta": "Todos os itens vêm com garantia do fabricante, que varia conforme o item adquirido."
+        },
+        {
+            "mensagens": [
+                "Quais são as formas de pagamento?",
+                "Como posso pagar pelos produtos?",
+                "Quais métodos de pagamento vocês aceitam?"
+            ],
+            "resposta": "Aceitamos diversas formas de pagamento, incluindo cartões de crédito, débito, boleto bancário e transferências online."
+        },
+        {
+            "mensagens": [
+                "Onde vocês estão localizados?",
+                "Qual é o endereço da empresa?",
+                "Onde fica a sede da empresa?"
+            ],
+            "resposta": "Nossa sede está localizada na Av. Exemplo, 1234, Cidade, Estado, CEP 00000-000."
+        }
+    ]
+}
